@@ -1,0 +1,12 @@
+prueba,resultado
+Servidor FastAPI disponible,PASS
+Servidor Streamlit disponible,PASS
+Carga inicial del frontend,PASS
+Formulario con 15 variables,PASS
+Prediccion desde Streamlit sin errores,PASS
+Puntuacion recibida desde FastAPI,PASS
+Umbral correcto en la interfaz,PASS
+Paridad entre frontend y API directa,PASS
+Consulta de informacion del modelo,PASS
+Consulta de estado desde frontend,PASS
+Carga del modulo de prediccion masiva,PASS

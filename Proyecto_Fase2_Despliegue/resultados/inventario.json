@@ -1,0 +1,66 @@
+[
+  {
+    "archivo": "Actividad5/datos/datos_ini/bank-full.csv",
+    "tamano_mb": 4.3968
+  },
+  {
+    "archivo": "Actividad5/datos/datos_limp/bank_marketing_limpio.csv",
+    "tamano_mb": 3.3222
+  },
+  {
+    "archivo": "Actividad5/evidencias/mlflow.db",
+    "tamano_mb": 0.9844
+  },
+  {
+    "archivo": "Actividad5/evidencias/mlruns/1/models/m-641c31757ef743e1a6901a56237e9d0f/artifacts/MLmodel",
+    "tamano_mb": 0.0007
+  },
+  {
+    "archivo": "Actividad5/evidencias/mlruns/1/models/m-641c31757ef743e1a6901a56237e9d0f/artifacts/conda.yaml",
+    "tamano_mb": 0.0002
+  },
+  {
+    "archivo": "Actividad5/evidencias/mlruns/1/models/m-641c31757ef743e1a6901a56237e9d0f/artifacts/model.pkl",
+    "tamano_mb": 47.1328
+  },
+  {
+    "archivo": "Actividad5/evidencias/mlruns/1/models/m-641c31757ef743e1a6901a56237e9d0f/artifacts/python_env.yaml",
+    "tamano_mb": 0.0001
+  },
+  {
+    "archivo": "Actividad5/evidencias/mlruns/1/models/m-641c31757ef743e1a6901a56237e9d0f/artifacts/requirements.txt",
+    "tamano_mb": 0.0001
+  },
+  {
+    "archivo": "Actividad5/evidencias/mlruns/1/models/m-9df00be220034412927786fc3f19aa8c/artifacts/MLmodel",
+    "tamano_mb": 0.0007
+  },
+  {
+    "archivo": "Actividad5/evidencias/mlruns/1/models/m-9df00be220034412927786fc3f19aa8c/artifacts/conda.yaml",
+    "tamano_mb": 0.0002
+  },
+  {
+    "archivo": "Actividad5/evidencias/mlruns/1/models/m-9df00be220034412927786fc3f19aa8c/artifacts/model.pkl",
+    "tamano_mb": 0.0041
+  },
+  {
+    "archivo": "Actividad5/evidencias/mlruns/1/models/m-9df00be220034412927786fc3f19aa8c/artifacts/python_env.yaml",
+    "tamano_mb": 0.0001
+  },
+  {
+    "archivo": "Actividad5/evidencias/mlruns/1/models/m-9df00be220034412927786fc3f19aa8c/artifacts/requirements.txt",
+    "tamano_mb": 0.0001
+  },
+  {
+    "archivo": "Actividad5/fuentes/requirements.txt",
+    "tamano_mb": 0.0001
+  },
+  {
+    "archivo": "Actividad5/resultados/comparacion_modelos.csv",
+    "tamano_mb": 0.0005
+  },
+  {
+    "archivo": "Actividad5/resultados/cv_folds.json",
+    "tamano_mb": 0.0003
+  }
+]

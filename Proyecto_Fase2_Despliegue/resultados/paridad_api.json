@@ -1,0 +1,9 @@
+{
+  "records": 9039,
+  "classification_agreement": 1.0,
+  "max_score_difference": 0.0,
+  "total_seconds": 1.9256142990000171,
+  "batches": 19,
+  "mean_batch_latency_ms": 53.801631578947365,
+  "status": "PASS"
+}

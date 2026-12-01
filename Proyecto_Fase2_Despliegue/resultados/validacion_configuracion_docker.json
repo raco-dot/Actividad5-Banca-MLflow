@@ -1,0 +1,12 @@
+{
+  "required_files": 16,
+  "files_verified": 16,
+  "services": [
+    "backend",
+    "frontend"
+  ],
+  "model_integrity": "PASS",
+  "configuration": "PASS",
+  "docker_build": "PENDING",
+  "docker_runtime": "PENDING"
+}

@@ -1,0 +1,25 @@
+{
+  "model_name": "Random Forest",
+  "model_version": "1.0.0",
+  "model_file": "random_forest.joblib",
+  "threshold": 0.14,
+  "positive_class": 1,
+  "features": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "month",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "sha256": "4d0bfa3aea8d7cae327a2e1353eafb7abe11b3655e3f069ac4dc58eb18afe09b"
+}

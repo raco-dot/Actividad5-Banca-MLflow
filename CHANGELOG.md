@@ -1,6 +1,6 @@
 # CHANGELOG | Proyecto de Machine Learning y MLOps Bancario
 
-## Actividades 5, 6 y 8
+## Actividades 5, 6, 8 y Proyecto Final
 
 ## Actividad 5 — Predicción de contratación de depósitos bancarios
 
@@ -933,3 +933,114 @@ Los modelos, simulaciones comerciales y mecanismos de monitorización desarrolla
 **Tecmilenio — 2026**
 
 **Gestión de Proyectos de Inteligencia Artificial**
+
+---
+
+## Proyecto Final - Fase II | Despliegue
+
+**Fecha:** 1 de diciembre de 2026
+
+**Proyecto:** Inteligencia Comercial Bancaria
+
+**Estado:** Implementacion local y validacion tecnica completadas. Documentacion final y publicacion en proceso.
+
+### Fase II - 1. Seleccion y preparacion del modelo
+
+- Recuperacion del modelo Random Forest seleccionado en la Actividad 6.
+- Configuracion del umbral de decision de 0.14.
+- Conservacion de las 15 variables predictoras.
+- Exclusion de duration para evitar fuga temporal de informacion.
+- Verificacion de integridad del modelo mediante SHA-256.
+- Incorporacion de archivos de configuracion, esquema y metadatos.
+
+### Fase II - 2. Desarrollo e integracion de servicios
+
+- Implementacion del backend mediante FastAPI.
+- Implementacion del frontend mediante Streamlit.
+- Validacion de entradas mediante esquemas.
+- Prediccion individual y por lotes.
+- Carga y descarga de archivos CSV.
+- Consulta de informacion del modelo y estado del servicio.
+- Documentacion interactiva mediante Swagger.
+
+### Fase II - 3. Contenerizacion y despliegue local
+
+- Instalacion y validacion de Docker Desktop.
+- Construccion de imagenes independientes para backend y frontend.
+- Configuracion de Docker Compose.
+- Configuracion de una red interna de comunicacion.
+- Incorporacion de comprobaciones de salud.
+- Restriccion de los puertos publicados a la interfaz local.
+- Verificacion del funcionamiento integrado de ambos contenedores.
+
+### Fase II - 4. Validacion funcional y automatizada
+
+- Ejecucion de ocho pruebas manuales de prediccion.
+- Validacion de entradas correctas e incorrectas.
+- Evaluacion de casos limite.
+- Verificacion de consistencia entre predicciones individuales y por lotes.
+- Ejecucion de 45 pruebas automatizadas mediante pytest.
+- Reproduccion de predicciones sobre 9,039 registros historicos.
+- Verificacion de paridad de clasificacion y scores de referencia.
+
+### Resultados de validacion tecnica
+
+| Indicador | Resultado |
+|---|---:|
+| Contenedores saludables | 2 de 2 |
+| Endpoints de la API | 5 |
+| Variables predictoras | 15 |
+| Pruebas manuales superadas | 8 de 8 |
+| Pruebas automatizadas superadas | 45 de 45 |
+| Pruebas automatizadas fallidas | 0 |
+| Tiempo de ejecucion de pytest | 3.93 segundos |
+| Registros historicos verificados | 9,039 |
+| Paridad de clasificacion | 100% |
+
+### Metricas historicas del modelo candidato
+
+| Metrica | Resultado |
+|---|---:|
+| Accuracy | 83.76% |
+| Precision | 38.00% |
+| Recall | 61.34% |
+| F1-score | 46.93% |
+| ROC-AUC | 80.33% |
+
+### Fase II - 5. Documentacion y control de versiones
+
+- Instalacion y configuracion de Git para Windows.
+- Clonacion del repositorio existente.
+- Incorporacion de la carpeta Proyecto_Fase2_Despliegue.
+- Revision de tamanos de archivos y reglas de exclusion.
+- Elaboracion del README especifico de la Fase II.
+- Actualizacion del README general.
+- Actualizacion del CHANGELOG general.
+- Conservacion del historial de las actividades anteriores.
+
+### Decisiones tecnicas
+
+- Mantener Random Forest como modelo candidato para validacion adicional.
+- Separar frontend y backend en contenedores independientes.
+- Conservar el umbral de decision seleccionado en la Actividad 6.
+- Reutilizar el repositorio existente para garantizar continuidad y trazabilidad.
+- Mantener el despliegue dentro de un entorno academico controlado.
+
+### Limitaciones y actividades pendientes
+
+- Revision final de privacidad y evidencias.
+- Publicacion de la Fase II en GitHub.
+- Elaboracion del manual de despliegue en la nube.
+- Elaboracion del informe final de validacion y pruebas.
+- Integracion del paquete academico de entrega.
+- Validacion externa independiente.
+- Adaptacion de los mecanismos de monitorizacion al modelo Random Forest.
+- Eventual piloto controlado.
+
+La paridad de clasificacion del 100% no representa una exactitud predictiva del 100%.
+
+Los scores de inferencia no constituyen probabilidades calibradas de contratacion.
+
+El modelo no se considera aprobado para produccion bancaria.
+
+El despliegue en la nube permanece como una estrategia posterior y no como una implementacion realizada.

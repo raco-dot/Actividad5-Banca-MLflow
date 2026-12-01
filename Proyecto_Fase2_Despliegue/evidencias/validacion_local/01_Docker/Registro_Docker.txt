@@ -1,0 +1,125 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. Todos los derechos reservados.
+Prueba la nueva tecnología PowerShell multiplataforma https://aka.ms/pscore6
+PS C:\Users\USUARIO docker run hello-world
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pull complete
+d5e71e642bf5: Download complete
+Digest: sha256:1e4c05b897a751332ce85c7e9449da2d93514ea2dea6dbb0e2753c9e949b2bfa
+Status: Downloaded newer image for hello-world:latest
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+PS C:\Users\USUARIO ^C
+PS C:\Users\USUARIO cd "C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue"
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> docker compose config
+name: banca-fase2
+services:
+  backend:
+    restart: unless-stopped
+    image: banca-backend:1.0.0
+    networks:
+      banca-network: null
+    build:
+      context: C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue
+      dockerfile: backend/Dockerfile
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8000
+        published: "8000"
+        protocol: tcp
+  frontend:
+    restart: unless-stopped
+    environment:
+      API_URL: http://backend:8000
+    image: banca-frontend:1.0.0
+    networks:
+      banca-network: null
+    build:
+      context: C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+        required: true
+    ports:
+        host_ip: 127.0.0.1
+        target: 8501
+        published: "8501"
+        protocol: tcp
+networks:
+  banca-network:
+    name: banca-fase2_banca-network
+    driver: bridge
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> ^C
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> docker compose build
+[+] Building 111.0s (23/23) FINISHED
+ => [internal] load local bake definitions                                                                           0.0s
+ => => reading from stdin 1.12kB                                                                                     0.0s
+ => [frontend internal] load build definition from Dockerfile                                                        0.2s
+ => => transferring dockerfile: 688B                                                                                 0.0s
+ => [backend internal] load build definition from Dockerfile                                                         0.1s
+ => => transferring dockerfile: 629B                                                                                 0.0s
+ => [backend internal] load metadata for docker.io/library/python:3.13.18-slim                                       1.7s
+ => [auth] library/python:pull token for registry-1.docker.io                                                        0.0s
+ => [frontend internal] load .dockerignore                                                                           0.1s
+ => => transferring context: 164B                                                                                    0.0s
+ => [frontend 1/7] FROM docker.io/library/python:3.13.18-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7  8.8s
+ => => resolve docker.io/library/python:3.13.18-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa63  0.0s
+ => => sha256:c088b11f575c53e71a48f8de0cfa600db1494dca79ea344a688fef8f5db5adde 248B / 248B                           0.1s
+ => => sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593 11.92MB / 11.92MB                     2.5s
+ => => sha256:0a69011ed158588d2bf9488e89d3d989cc15d52fd68278803ba5dc62d6497a9a 1.29MB / 1.29MB                       1.9s
+ => => sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB                     5.6s
+ => => extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861                            1.5s
+ => => extracting sha256:0a69011ed158588d2bf9488e89d3d989cc15d52fd68278803ba5dc62d6497a9a                            0.2s
+ => => extracting sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593                            0.8s
+ => => extracting sha256:c088b11f575c53e71a48f8de0cfa600db1494dca79ea344a688fef8f5db5adde                            0.1s
+ => [backend internal] load build context                                                                            0.6s
+ => => transferring context: 10.34MB                                                                                 0.4s
+ => [frontend internal] load build context                                                                           0.3s
+ => => transferring context: 15.70kB                                                                                 0.0s
+ => [frontend 2/7] WORKDIR /app                                                                                      0.3s
+ => [frontend 3/6] COPY frontend/requirements.txt /tmp/requirements.txt                                              0.1s
+ => [backend 3/7] COPY backend/requirements.txt /tmp/requirements.txt                                                0.2s
+ => [frontend 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt                                          63.1s
+ => [backend 4/7] RUN pip install --no-cache-dir -r /tmp/requirements.txt                                           60.0s
+ => [backend 5/7] COPY backend/ /app/backend/                                                                        0.2s
+ => [backend 6/7] COPY modelos/ /app/modelos/                                                                        0.1s
+ => [backend 7/7] RUN useradd --create-home appuser                                                                  0.4s
+ => [backend] exporting to image                                                                                    29.4s
+ => => exporting layers                                                                                             22.2s
+ => => exporting manifest sha256:97686b0cb676c6a50e46e6dffc83f1df3eda9019a65bb0c2575f36044db938c4                    0.0s
+ => => exporting config sha256:69f59c6873a6e49d35f14c6e76974e906fbf82e6548ffe7ea43ef5c88f44c180                      0.0s
+ => => exporting attestation manifest sha256:c6589f5c7acad4358feec03bdac7e0fdde750cce3739f8fd23cee9b9ac326818        0.1s
+ => => exporting manifest list sha256:ce59f9c70479cf201d16cdfb56c098c0c1dd563e63abdde6e0797cf5a82fb980               0.0s
+ => => naming to docker.io/library/banca-backend:1.0.0                                                               0.0s
+ => => unpacking to docker.io/library/banca-backend:1.0.0                                                            6.9s
+ => [frontend 5/6] COPY frontend/app.py /app/app.py                                                                  0.2s
+ => [frontend 6/6] RUN useradd --create-home appuser                                                                 0.4s
+ => [frontend] exporting to image                                                                                   35.6s
+ => => exporting layers                                                                                             28.5s
+ => => exporting manifest sha256:55f2e68d023afb32a2ef70bd74e2b14b61f0cbff83fc4e35370410e384529e66                    0.0s
+ => => exporting config sha256:00473290e392852ef59b9dc0dfa79de50946f68b00f848ba76811f0869999bb2                      0.0s
+ => => exporting attestation manifest sha256:79922fec7c2bc1066139a68b12893051c2c01b2eb07e0eb5b61da29322129255        0.0s
+ => => exporting manifest list sha256:abd8ef7e716af957b3da19947225e7f5d23c761c0aa11897bbbba992a29ee887               0.0s
+ => => naming to docker.io/library/banca-frontend:1.0.0                                                              0.0s
+ => => unpacking to docker.io/library/banca-frontend:1.0.0                                                           6.8s
+ => [backend] resolving provenance for metadata file                                                                 0.0s
+ => [frontend] resolving provenance for metadata file                                                                0.0s
+[+] build 2/2
+ ✔ Image banca-backend:1.0.0  Built                                                                                 111.4s
+ ✔ Image banca-frontend:1.0.0 Built                                                                                 111.3s
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue>

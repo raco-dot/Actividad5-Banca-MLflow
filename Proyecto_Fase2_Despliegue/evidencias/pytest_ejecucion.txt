@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /content/Proyecto_Fase2_Despliegue
+plugins: platformdirs-4.14.3, anyio-4.16.0, typeguard-4.6.0, langsmith-0.14.17
+collecting ... collected 45 items
+
+tests/test_api.py::test_endpoints[/] PASSED                              [  2%]
+tests/test_api.py::test_endpoints[/health] PASSED                        [  4%]
+tests/test_api.py::test_endpoints[/model-info] PASSED                    [  6%]
+tests/test_api.py::test_endpoints[/docs] PASSED                          [  8%]
+tests/test_api.py::test_endpoints[/openapi.json] PASSED                  [ 11%]
+tests/test_api.py::test_modelo_disponible PASSED                         [ 13%]
+tests/test_api.py::test_umbral PASSED                                    [ 15%]
+tests/test_api.py::test_prediccion_valida PASSED                         [ 17%]
+tests/test_api.py::test_entradas_invalidas[age--5] PASSED                [ 20%]
+tests/test_api.py::test_entradas_invalidas[age-17] PASSED                [ 22%]
+tests/test_api.py::test_entradas_invalidas[age-121] PASSED               [ 24%]
+tests/test_api.py::test_entradas_invalidas[age-42] PASSED                [ 26%]
+tests/test_api.py::test_entradas_invalidas[balance-texto] PASSED         [ 28%]
+tests/test_api.py::test_entradas_invalidas[day-0] PASSED                 [ 31%]
+tests/test_api.py::test_entradas_invalidas[day-32] PASSED                [ 33%]
+tests/test_api.py::test_entradas_invalidas[campaign-0] PASSED            [ 35%]
+tests/test_api.py::test_entradas_invalidas[pdays--2] PASSED              [ 37%]
+tests/test_api.py::test_entradas_invalidas[previous--1] PASSED           [ 40%]
+tests/test_api.py::test_entradas_invalidas[job-categoria_inexistente] PASSED [ 42%]
+tests/test_api.py::test_entradas_invalidas[month-mes_invalido] PASSED    [ 44%]
+tests/test_api.py::test_entradas_invalidas[housing-tal_vez] PASSED       [ 46%]
+tests/test_api.py::test_entradas_invalidas[education-None] PASSED        [ 48%]
+tests/test_api.py::test_casos_extremos_validos[age-18] PASSED            [ 51%]
+tests/test_api.py::test_casos_extremos_validos[age-120] PASSED           [ 53%]
+tests/test_api.py::test_casos_extremos_validos[balance--1000000] PASSED  [ 55%]
+tests/test_api.py::test_casos_extremos_validos[balance-0] PASSED         [ 57%]
+tests/test_api.py::test_casos_extremos_validos[balance-1000000] PASSED   [ 60%]
+tests/test_api.py::test_casos_extremos_validos[day-1] PASSED             [ 62%]
+tests/test_api.py::test_casos_extremos_validos[day-31] PASSED            [ 64%]
+tests/test_api.py::test_casos_extremos_validos[campaign-10000] PASSED    [ 66%]
+tests/test_api.py::test_casos_extremos_validos[pdays--1] PASSED          [ 68%]
+tests/test_api.py::test_casos_extremos_validos[previous-0] PASSED        [ 71%]
+tests/test_api.py::test_casos_extremos_validos[job-unknown] PASSED       [ 73%]
+tests/test_api.py::test_casos_extremos_validos[education-unknown] PASSED [ 75%]
+tests/test_api.py::test_campo_ausente PASSED                             [ 77%]
+tests/test_api.py::test_campo_adicional PASSED                           [ 80%]
+tests/test_api.py::test_advertencia_fuera_rango PASSED                   [ 82%]
+tests/test_api.py::test_consistencia PASSED                              [ 84%]
+tests/test_api.py::test_lote_valido PASSED                               [ 86%]
+tests/test_api.py::test_lote_vacio PASSED                                [ 88%]
+tests/test_api.py::test_lote_excesivo PASSED                             [ 91%]
+tests/test_api.py::test_endpoint_inexistente PASSED                      [ 93%]
+tests/test_modelo.py::test_integridad_modelo PASSED                      [ 95%]
+tests/test_modelo.py::test_configuracion_modelo PASSED                   [ 97%]
+tests/test_modelo.py::test_paridad_historica PASSED                      [100%]
+
+- generated xml file: /content/Proyecto_Fase2_Despliegue/resultados/pytest_resultados.xml -
+============================== 45 passed in 2.76s ==============================

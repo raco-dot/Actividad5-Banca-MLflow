@@ -1,0 +1,643 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. Todos los derechos reservados.
+
+Prueba la nueva tecnología PowerShell multiplataforma https://aka.ms/pscore6
+
+PS C:\Users\USUARIO docker run hello-world
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pull complete
+d5e71e642bf5: Download complete
+Digest: sha256:1e4c05b897a751332ce85c7e9449da2d93514ea2dea6dbb0e2753c9e949b2bfa
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+PS C:\Users\USUARIO ^C
+PS C:\Users\USUARIO cd "C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue"
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> docker compose config
+name: banca-fase2
+services:
+  backend:
+    restart: unless-stopped
+    image: banca-backend:1.0.0
+    networks:
+      banca-network: null
+    build:
+      context: C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue
+      dockerfile: backend/Dockerfile
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8000
+        published: "8000"
+        protocol: tcp
+  frontend:
+    restart: unless-stopped
+    environment:
+      API_URL: http://backend:8000
+    image: banca-frontend:1.0.0
+    networks:
+      banca-network: null
+    build:
+      context: C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+        required: true
+    ports:
+        host_ip: 127.0.0.1
+        target: 8501
+        published: "8501"
+        protocol: tcp
+networks:
+  banca-network:
+    name: banca-fase2_banca-network
+    driver: bridge
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> ^C
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> docker compose build
+[+] Building 111.0s (23/23) FINISHED
+ => [internal] load local bake definitions                                                                           0.0s
+ => => reading from stdin 1.12kB                                                                                     0.0s
+ => [frontend internal] load build definition from Dockerfile                                                        0.2s
+ => => transferring dockerfile: 688B                                                                                 0.0s
+ => [backend internal] load build definition from Dockerfile                                                         0.1s
+ => => transferring dockerfile: 629B                                                                                 0.0s
+ => [backend internal] load metadata for docker.io/library/python:3.13.18-slim                                       1.7s
+ => [auth] library/python:pull token for registry-1.docker.io                                                        0.0s
+ => [frontend internal] load .dockerignore                                                                           0.1s
+ => => transferring context: 164B                                                                                    0.0s
+ => [frontend 1/7] FROM docker.io/library/python:3.13.18-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7  8.8s
+ => => resolve docker.io/library/python:3.13.18-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa63  0.0s
+ => => sha256:c088b11f575c53e71a48f8de0cfa600db1494dca79ea344a688fef8f5db5adde 248B / 248B                           0.1s
+ => => sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593 11.92MB / 11.92MB                     2.5s
+ => => sha256:0a69011ed158588d2bf9488e89d3d989cc15d52fd68278803ba5dc62d6497a9a 1.29MB / 1.29MB                       1.9s
+ => => sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB                     5.6s
+ => => extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861                            1.5s
+ => => extracting sha256:0a69011ed158588d2bf9488e89d3d989cc15d52fd68278803ba5dc62d6497a9a                            0.2s
+ => => extracting sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593                            0.8s
+ => => extracting sha256:c088b11f575c53e71a48f8de0cfa600db1494dca79ea344a688fef8f5db5adde                            0.1s
+ => [backend internal] load build context                                                                            0.6s
+ => => transferring context: 10.34MB                                                                                 0.4s
+ => [frontend internal] load build context                                                                           0.3s
+ => => transferring context: 15.70kB                                                                                 0.0s
+ => [frontend 2/7] WORKDIR /app                                                                                      0.3s
+ => [frontend 3/6] COPY frontend/requirements.txt /tmp/requirements.txt                                              0.1s
+ => [backend 3/7] COPY backend/requirements.txt /tmp/requirements.txt                                                0.2s
+ => [frontend 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt                                          63.1s
+ => [backend 4/7] RUN pip install --no-cache-dir -r /tmp/requirements.txt                                           60.0s
+ => [backend 5/7] COPY backend/ /app/backend/                                                                        0.2s
+ => [backend 6/7] COPY modelos/ /app/modelos/                                                                        0.1s
+ => [backend 7/7] RUN useradd --create-home appuser                                                                  0.4s
+ => [backend] exporting to image                                                                                    29.4s
+ => => exporting layers                                                                                             22.2s
+ => => exporting manifest sha256:97686b0cb676c6a50e46e6dffc83f1df3eda9019a65bb0c2575f36044db938c4                    0.0s
+ => => exporting config sha256:69f59c6873a6e49d35f14c6e76974e906fbf82e6548ffe7ea43ef5c88f44c180                      0.0s
+ => => exporting attestation manifest sha256:c6589f5c7acad4358feec03bdac7e0fdde750cce3739f8fd23cee9b9ac326818        0.1s
+ => => exporting manifest list sha256:ce59f9c70479cf201d16cdfb56c098c0c1dd563e63abdde6e0797cf5a82fb980               0.0s
+ => => naming to docker.io/library/banca-backend:1.0.0                                                               0.0s
+ => => unpacking to docker.io/library/banca-backend:1.0.0                                                            6.9s
+ => [frontend 5/6] COPY frontend/app.py /app/app.py                                                                  0.2s
+ => [frontend 6/6] RUN useradd --create-home appuser                                                                 0.4s
+ => [frontend] exporting to image                                                                                   35.6s
+ => => exporting layers                                                                                             28.5s
+ => => exporting manifest sha256:55f2e68d023afb32a2ef70bd74e2b14b61f0cbff83fc4e35370410e384529e66                    0.0s
+ => => exporting config sha256:00473290e392852ef59b9dc0dfa79de50946f68b00f848ba76811f0869999bb2                      0.0s
+ => => exporting manifest list sha256:abd8ef7e716af957b3da19947225e7f5d23c761c0aa11897bbbba992a29ee887               0.0s
+ => => naming to docker.io/library/banca-frontend:1.0.0                                                              0.0s
+ => => unpacking to docker.io/library/banca-frontend:1.0.0                                                           6.8s
+ => [backend] resolving provenance for metadata file                                                                 0.0s
+ => [frontend] resolving provenance for metadata file                                                                0.0s
+ ✔ Image banca-backend:1.0.0  Built111.4s
+ ✔ Image banca-frontend:1.0.0 Built111.3s
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> ^C
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> docker compose up -d
+[+] up 3/3
+ ✔ Network banca-fase2_banca-network Created0.1s
+ ✔ Container banca-fase2-backend-1   Healthy6.2s
+ ✔ Container banca-fase2-frontend-1  Started6.4s
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> ^C
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> Get-ChildItem .\tests -Recurse
+
+
+    Directorio: C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue\tests
+
+
+----                 -------------         ------ ----
+-a----     30/11/2026  11:26 p. m.             58 requirements.txt
+-a----     30/11/2026  11:26 p. m.           4304 test_api.py
+-a----     30/11/2026  11:26 p. m.           2076 test_modelo.py
+
+
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> ^C
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> Get-Content .\tests\requirements.txt
+>> Get-Content .\tests\test_api.py
+>> Get-Content .\tests\test_modelo.py
+pytest==8.4.2
+requests==2.32.4
+pandas==2.2.3
+numpy==2.4.6
+
+import os
+import pytest
+import requests
+
+API = os.getenv(
+    "API_URL",
+    "http://127.0.0.1:8000"
+).rstrip("/")
+
+
+@pytest.fixture
+def cliente():
+
+    return {
+        "age": 42,
+        "job": "management",
+        "marital": "married",
+        "education": "tertiary",
+        "default": "no",
+        "balance": 2500,
+        "housing": "no",
+        "loan": "no",
+        "contact": "cellular",
+        "day": 15,
+        "month": "may",
+        "campaign": 1,
+        "pdays": -1,
+        "previous": 0,
+        "poutcome": "unknown"
+    }
+
+
+def predecir(cliente):
+
+    return requests.post(
+        API + "/predict",
+        json=cliente,
+        timeout=30
+    )
+
+
+@pytest.mark.parametrize(
+    "endpoint",
+    [
+        "/",
+        "/health",
+        "/model-info",
+        "/docs",
+        "/openapi.json"
+    ]
+)
+def test_endpoints(endpoint):
+
+    r = requests.get(
+        API + endpoint,
+        timeout=30
+    )
+
+    assert r.status_code == 200
+
+
+def test_modelo_disponible():
+
+    r = requests.get(
+        API + "/health",
+        timeout=30
+    )
+
+    assert r.status_code == 200
+    assert r.json()["model_loaded"] is True
+
+
+def test_umbral():
+
+    r = requests.get(
+        API + "/model-info",
+        timeout=30
+    )
+
+    assert r.status_code == 200
+    assert r.json()["threshold"] == 0.14
+
+
+def test_prediccion_valida(cliente):
+
+    r = predecir(cliente)
+
+    assert r.status_code == 200
+
+    datos = r.json()
+
+    assert 0 <= datos["score"] <= 1
+
+    assert datos["prediction"] in [0, 1]
+
+    assert datos["prediction"] == int(
+        datos["score"] >= datos["threshold"]
+    )
+
+
+@pytest.mark.parametrize(
+    "campo,valor",
+    [
+        ("age", -5),
+        ("age", 17),
+        ("age", 121),
+        ("age", "42"),
+        ("balance", "texto"),
+        ("day", 0),
+        ("day", 32),
+        ("campaign", 0),
+        ("pdays", -2),
+        ("previous", -1),
+        ("job", "categoria_inexistente"),
+        ("month", "mes_invalido"),
+        ("housing", "tal_vez"),
+        ("education", None)
+    ]
+)
+def test_entradas_invalidas(
+    cliente, campo, valor
+):
+
+    cliente[campo] = valor
+
+    r = predecir(cliente)
+
+    assert r.status_code == 422
+
+
+@pytest.mark.parametrize(
+    "campo,valor",
+    [
+        ("age", 18),
+        ("age", 120),
+        ("balance", -1000000),
+        ("balance", 0),
+        ("balance", 1000000),
+        ("day", 1),
+        ("day", 31),
+        ("campaign", 10000),
+        ("pdays", -1),
+        ("previous", 0),
+        ("job", "unknown"),
+        ("education", "unknown")
+    ]
+)
+def test_casos_extremos_validos(
+    cliente, campo, valor
+):
+
+    cliente[campo] = valor
+
+    r = predecir(cliente)
+
+    assert r.status_code == 200
+    assert 0 <= r.json()["score"] <= 1
+
+
+def test_campo_ausente(cliente):
+
+    cliente.pop("job")
+
+    assert predecir(cliente).status_code == 422
+
+
+def test_campo_adicional(cliente):
+
+    cliente["duration"] = 500
+
+    assert predecir(cliente).status_code == 422
+
+
+def test_advertencia_fuera_rango(cliente):
+
+    cliente["balance"] = 1000000000
+
+    r = predecir(cliente)
+
+    assert r.status_code == 200
+
+    assert any(
+        "balance" in aviso
+        for aviso in r.json()["warnings"]
+    )
+
+
+def test_consistencia(cliente):
+
+    r1 = predecir(cliente)
+    r2 = predecir(cliente)
+
+    assert r1.status_code == 200
+    assert r2.status_code == 200
+
+    assert abs(
+        r1.json()["score"]
+        - r2.json()["score"]
+    ) <= 1e-12
+
+    assert (
+        r1.json()["prediction"]
+        == r2.json()["prediction"]
+    )
+
+
+def test_lote_valido(cliente):
+
+    r = requests.post(
+        API + "/predict-batch",
+        json={"clientes": [cliente] * 5},
+        timeout=30
+    )
+
+    assert r.status_code == 200
+    assert r.json()["records"] == 5
+    assert len(r.json()["results"]) == 5
+
+
+def test_lote_vacio():
+
+    r = requests.post(
+        API + "/predict-batch",
+        json={"clientes": []},
+        timeout=30
+    )
+
+    assert r.status_code == 422
+
+
+def test_lote_excesivo(cliente):
+
+    r = requests.post(
+        API + "/predict-batch",
+        json={"clientes": [cliente] * 1001},
+        timeout=30
+    )
+
+    assert r.status_code == 422
+
+
+def test_endpoint_inexistente():
+
+    r = requests.get(
+        API + "/no-existe",
+        timeout=30
+    )
+
+    assert r.status_code == 404
+
+import os
+import json
+import hashlib
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import requests
+
+BASE = Path(__file__).resolve().parent.parent
+
+API = os.getenv(
+    "API_URL",
+    "http://127.0.0.1:8000"
+).rstrip("/")
+
+
+def test_integridad_modelo():
+
+    config = json.loads(
+        (BASE / "modelos" / "model_config.json")
+        .read_text(encoding="utf-8")
+    )
+
+    ruta = BASE / "modelos" / config["model_file"]
+
+    hash_actual = hashlib.sha256(
+        ruta.read_bytes()
+    ).hexdigest()
+
+    assert hash_actual == config["sha256"]
+
+
+def test_configuracion_modelo():
+
+    config = json.loads(
+        (BASE / "modelos" / "model_config.json")
+        .read_text(encoding="utf-8")
+    )
+
+    assert config["threshold"] == 0.14
+    assert len(config["features"]) == 15
+    assert "duration" not in config["features"]
+
+
+def test_paridad_historica():
+
+    config = json.loads(
+        (BASE / "modelos" / "model_config.json")
+        .read_text(encoding="utf-8")
+    )
+
+    datos = pd.read_csv(
+        BASE / "datos_prueba"
+        / "validacion_historica.csv",
+        float_precision="round_trip"
+    )
+
+    registros = json.loads(
+        datos[config["features"]].to_json(
+            orient="records"
+        )
+    )
+
+    scores = []
+    predicciones = []
+
+    for i in range(0, len(registros), 500):
+
+        r = requests.post(
+            API + "/predict-batch",
+            json={
+                "clientes": registros[i:i+500]
+            },
+            timeout=60
+        )
+
+        assert r.status_code == 200, r.text
+
+        for resultado in r.json()["results"]:
+
+            scores.append(resultado["score"])
+
+            predicciones.append(
+                resultado["prediction"]
+            )
+
+    assert len(scores) == 9039
+
+    assert np.allclose(
+        scores,
+        datos["score_esperado"],
+        rtol=0,
+        atol=1e-12
+    )
+
+        predicciones,
+        datos["prediccion_esperada"]
+    )
+
+    print(
+        "Paridad historica: 9039 registros, "
+        "100% de coincidencia"
+    )
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> python --version
+>> py --version
+no se encontr≤ Python; ejecutar sin argumentos para instalar desde el Microsoft Store o deshabilitar este acceso directo d
+esde Configuraci≤n > Aplicaciones > Configuraci≤n avanzada de aplicaciones > Alias de ejecuci≤n de aplicaciones.
+Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso, compruebe que dicha ruta es correcta e
+inténtelo de nuevo.
++ py --version
++ ~~
+    + CategoryInfo          : ObjectNotFound: (py:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> ^C
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> docker compose exec backend python --version
+Python 3.13.18
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> docker compose ps
+NAME                     IMAGE                  COMMAND                  SERVICE    CREATED             STATUS
+           PORTS
+banca-fase2-backend-1    banca-backend:1.0.0    "python -m uvicorn b…"   backend    About an hour ago   Up About an hour (
+healthy)   127.0.0.1:8000->8000/tcp
+banca-fase2-frontend-1   banca-frontend:1.0.0   "python -m streamlit…"   frontend   About an hour ago   Up About an hour (
+healthy)   127.0.0.1:8501->8501/tcp
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue> docker run --rm --network banca-fase2_banca-network -e API
+_URL=http://backend:8000 -v "${PWD}:/proyecto:ro" -w /proyecto --user root banca-backend:1.0.0 sh -c "pip install --no-cac
+he-dir -r tests/requirements.txt && python -m pytest tests/ -v -s -p no:cacheprovider"
+Collecting pytest==8.4.2 (from -r tests/requirements.txt (line 1))
+  Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+Collecting requests==2.32.4 (from -r tests/requirements.txt (line 2))
+  Downloading requests-2.32.4-py3-none-any.whl.metadata (4.9 kB)
+Requirement already satisfied: pandas==2.2.3 in /usr/local/lib/python3.13/site-packages (from -r tests/requirements.txt (l
+ine 3)) (2.2.3)
+Requirement already satisfied: numpy==2.4.6 in /usr/local/lib/python3.13/site-packages (from -r tests/requirements.txt (li
+ne 4)) (2.4.6)
+Collecting iniconfig>=1 (from pytest==8.4.2->-r tests/requirements.txt (line 1))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=20 (from pytest==8.4.2->-r tests/requirements.txt (line 1))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.4.2->-r tests/requirements.txt (line 1))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.7.2 (from pytest==8.4.2->-r tests/requirements.txt (line 1))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting charset_normalizer<4,>=2 (from requests==2.32.4->-r tests/requirements.txt (line 2))
+  Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metada
+ta (43 kB)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.13/site-packages (from requests==2.32.4->-r tests/re
+quirements.txt (line 2)) (3.20)
+Collecting urllib3<3,>=1.21.1 (from requests==2.32.4->-r tests/requirements.txt (line 2))
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2017.4.17 (from requests==2.32.4->-r tests/requirements.txt (line 2))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.13/site-packages (from pandas==2.2.3->-r t
+ests/requirements.txt (line 3)) (4.0.0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.13/site-packages (from pandas==2.2.3->-r tests/requi
+rements.txt (line 3)) (2026.6)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.13/site-packages (from pandas==2.2.3->-r tests/req
+uirements.txt (line 3)) (2026.6)
+Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+Downloading requests-2.32.4-py3-none-any.whl (64 kB)
+Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (256 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 10.7 MB/s  0:00:00
+Installing collected packages: urllib3, pygments, pluggy, packaging, iniconfig, charset_normalizer, certifi, requests, pyt
+est
+
+Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.
+21.0 pytest-8.4.2 requests-2.32.4 urllib3-2.8.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package
+ manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pyp
+a.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /proyecto
+plugins: anyio-4.16.0
+collecting ...collected 45 items
+
+tests/test_api.py::test_endpoints[/] PASSED
+tests/test_api.py::test_endpoints[/health] PASSED
+tests/test_api.py::test_endpoints[/model-info]PASSED
+tests/test_api.py::test_endpoints[/docs]PASSED
+tests/test_api.py::test_endpoints[/openapi.json]PASSED
+tests/test_api.py::test_modelo_disponible PASSED
+tests/test_api.py::test_umbral PASSED
+tests/test_api.py::test_prediccion_validaPASSED
+tests/test_api.py::test_entradas_invalidas[age--5] PASSED
+tests/test_api.py::test_entradas_invalidas[age-17] PASSED
+tests/test_api.py::test_entradas_invalidas[age-121]PASSED
+tests/test_api.py::test_entradas_invalidas[age-42]PASSED
+tests/test_api.py::test_entradas_invalidas[balance-texto] PASSED
+tests/test_api.py::test_entradas_invalidas[day-0] PASSED
+tests/test_api.py::test_entradas_invalidas[day-32] PASSED
+tests/test_api.py::test_entradas_invalidas[campaign-0]PASSED
+tests/test_api.py::test_entradas_invalidas[pdays--2]PASSED
+tests/test_api.py::test_entradas_invalidas[previous--1] PASSED
+tests/test_api.py::test_entradas_invalidas[job-categoria_inexistente] PASSED
+tests/test_api.py::test_entradas_invalidas[month-mes_invalido]PASSED
+tests/test_api.py::test_entradas_invalidas[housing-tal_vez]PASSED
+tests/test_api.py::test_entradas_invalidas[education-None]PASSED
+tests/test_api.py::test_casos_extremos_validos[age-18]PASSED
+tests/test_api.py::test_casos_extremos_validos[age-120]PASSED
+tests/test_api.py::test_casos_extremos_validos[balance--1000000]PASSED
+tests/test_api.py::test_casos_extremos_validos[balance-0]PASSED
+tests/test_api.py::test_casos_extremos_validos[balance-1000000]PASSED
+tests/test_api.py::test_casos_extremos_validos[day-1]PASSED
+tests/test_api.py::test_casos_extremos_validos[day-31]PASSED
+tests/test_api.py::test_casos_extremos_validos[campaign-10000]PASSED
+tests/test_api.py::test_casos_extremos_validos[pdays--1]PASSED
+tests/test_api.py::test_casos_extremos_validos[previous-0]PASSED
+tests/test_api.py::test_casos_extremos_validos[job-unknown]PASSED
+tests/test_api.py::test_casos_extremos_validos[education-unknown]PASSED
+tests/test_api.py::test_campo_ausente PASSED
+tests/test_api.py::test_campo_adicional PASSED
+tests/test_api.py::test_advertencia_fuera_rangoPASSED
+tests/test_api.py::test_consistenciaPASSED
+tests/test_api.py::test_lote_validoPASSED
+tests/test_api.py::test_lote_vacioPASSED
+tests/test_api.py::test_lote_excesivoPASSED
+tests/test_api.py::test_endpoint_inexistente PASSED
+tests/test_modelo.py::test_integridad_modeloPASSED
+tests/test_modelo.py::test_configuracion_modelo PASSED
+tests/test_modelo.py::test_paridad_historicaParidad historica: 9039 registros, 100% de coincidencia
+PASSED
+
+============================== 45 passed in 3.93s ==============================
+PS C:\Users\USUARIO\Documents\BancaIA\Proyecto_Fase2_Despliegue>

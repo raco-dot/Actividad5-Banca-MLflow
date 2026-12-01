@@ -1,0 +1,121 @@
+{
+  "age": {
+    "type": "integer",
+    "observed_min": 18,
+    "observed_max": 95
+  },
+  "job": {
+    "type": "string",
+    "categories": [
+      "admin.",
+      "blue-collar",
+      "entrepreneur",
+      "housemaid",
+      "management",
+      "retired",
+      "self-employed",
+      "services",
+      "student",
+      "technician",
+      "unemployed",
+      "unknown"
+    ]
+  },
+  "marital": {
+    "type": "string",
+    "categories": [
+      "divorced",
+      "married",
+      "single"
+    ]
+  },
+  "education": {
+    "type": "string",
+    "categories": [
+      "primary",
+      "secondary",
+      "tertiary",
+      "unknown"
+    ]
+  },
+  "default": {
+    "type": "string",
+    "categories": [
+      "no",
+      "yes"
+    ]
+  },
+  "balance": {
+    "type": "integer",
+    "observed_min": -8019,
+    "observed_max": 102127
+  },
+  "housing": {
+    "type": "string",
+    "categories": [
+      "no",
+      "yes"
+    ]
+  },
+  "loan": {
+    "type": "string",
+    "categories": [
+      "no",
+      "yes"
+    ]
+  },
+  "contact": {
+    "type": "string",
+    "categories": [
+      "cellular",
+      "telephone",
+      "unknown"
+    ]
+  },
+  "day": {
+    "type": "integer",
+    "observed_min": 1,
+    "observed_max": 31
+  },
+  "month": {
+    "type": "string",
+    "categories": [
+      "apr",
+      "aug",
+      "dec",
+      "feb",
+      "jan",
+      "jul",
+      "jun",
+      "mar",
+      "may",
+      "nov",
+      "oct",
+      "sep"
+    ]
+  },
+  "campaign": {
+    "type": "integer",
+    "observed_min": 1,
+    "observed_max": 63
+  },
+  "pdays": {
+    "type": "integer",
+    "observed_min": -1,
+    "observed_max": 871
+  },
+  "previous": {
+    "type": "integer",
+    "observed_min": 0,
+    "observed_max": 275
+  },
+  "poutcome": {
+    "type": "string",
+    "categories": [
+      "failure",
+      "other",
+      "success",
+      "unknown"
+    ]
+  }
+}

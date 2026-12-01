@@ -1,28 +1,31 @@
-# Proyecto de Machine Learning y MLOps Bancario | Actividades 5, 6 y 8
+# Proyecto de Machine Learning y MLOps Bancario | Actividades 5, 6, 8 y Proyecto Final
 
-**Universidad:** Tecmilenio  
-**Materia:** Gestión de Proyectos de Inteligencia Artificial  
-**Alumno:** Rogelio Aco González  
-**Docente:** Luis Ariel Vázquez Piña  
+**Universidad:** Tecmilenio
+**Materia:** Gestión de Proyectos de Inteligencia Artificial
+**Alumno:** Rogelio Aco González
+**Docente:** Luis Ariel Vázquez Piña
 **Repositorio:** https://github.com/raco-dot/Actividad5-Banca-MLflow
 
 ## Evolución y estado del proyecto
 
 Este repositorio documenta la evolución de un proyecto académico de inteligencia artificial aplicado a la predicción de contratación de depósitos bancarios, incorporando prácticas de Machine Learning y MLOps a lo largo de su ciclo de vida.
 
-El proyecto integra tres dimensiones complementarias: desarrollo y entrenamiento de modelos, evaluación y validación estadística, y monitorización y observabilidad operativa.
+El proyecto integra cuatro dimensiones complementarias: desarrollo y entrenamiento de modelos, evaluación y validación estadística, monitorización y observabilidad operativa, y despliegue e integración de servicios de inteligencia artificial.
 
 | Actividad | Alcance | Estado |
 |---|---|---|
 | Actividad 5 | Desarrollo, entrenamiento y optimización de modelos predictivos | Completada |
 | Actividad 6 | Evaluación, validación estadística, optimización de umbrales e impacto comercial | Experimentación completada; reporte técnico pendiente de incorporación |
 | Actividad 8 | Monitorización, observabilidad y respuesta ante incidentes | Desarrollo y validación técnica completados; publicación parcial |
+| Proyecto final - Fase II | Despliegue local, Docker, FastAPI, Streamlit y validación técnica | Implementación local completada; documentación y publicación en proceso |
 
 ### Acceso a las actividades
 
 - **Actividad 5:** Los componentes originales se conservan en la raíz de este repositorio.
 - **[Actividad 6: Evaluación y validación de modelos](./Actividad6_Banca_Evaluacion/README.md)**
 - **[Actividad 8: Monitorización y Observabilidad MLOps Bancaria](./Actividad8_Banca_MLOps/README.md)**
+
+- **[Proyecto final: Fase II - Despliegue](./Proyecto_Fase2_Despliegue/README.md)**
 
 ### Ciclo de vida del proyecto
 
@@ -31,6 +34,7 @@ El proyecto integra tres dimensiones complementarias: desarrollo y entrenamiento
 | Desarrollo | Actividad 5 | Construir, entrenar y optimizar modelos predictivos. |
 | Evaluación y validación | Actividad 6 | Analizar su desempeño, incertidumbre estadística y utilidad comercial. |
 | Monitorización | Actividad 8 | Supervisar el desempeño predictivo y operativo del modelo de referencia. |
+| Despliegue | Proyecto final - Fase II | Contenerizar, integrar y validar el servicio de inferencia. |
 
 ---
 
@@ -50,8 +54,8 @@ Como resultado de esta primera etapa se seleccionó la regresión logística com
 
 ## 2. Fuente de datos
 
-**Dataset:** Bank Marketing  
-**Fuente:** UCI Machine Learning Repository  
+**Dataset:** Bank Marketing
+**Fuente:** UCI Machine Learning Repository
 **Enlace:** https://archive.ics.uci.edu/dataset/222/bank+marketing
 
 Se utiliza la variante `bank-full.csv`, que contiene 45,211 observaciones y 17 columnas originales.
@@ -96,6 +100,19 @@ Actividad5-Banca-MLflow/
 │   ├── README.md
 │   ├── README_TECNICO.md
 │   └── README_ENTREGA.md
+├── Proyecto_Fase2_Despliegue/
+│   ├── backend/
+│   ├── frontend/
+│   ├── modelos/
+│   ├── datos_prueba/
+│   ├── tests/
+│   ├── evidencias/
+│   ├── resultados/
+│   ├── .dockerignore
+│   ├── .gitignore
+│   ├── compose.yaml
+│   ├── MANUAL_DESPLIEGUE_LOCAL.md
+│   └── README.md
 ├── README.md
 └── CHANGELOG.md
 ```
@@ -315,15 +332,81 @@ La ejecución integral desde el repositorio queda pendiente de completar la publ
 
 ---
 
+# Proyecto final | Fase II - Despliegue
+
+## 14. Continuidad y objetivo
+
+La Fase II incorpora el despliegue local de la solución académica Inteligencia Comercial Bancaria, utilizando el modelo Random Forest seleccionado en la Actividad 6.
+
+## 15. Arquitectura tecnológica
+
+- Docker y Docker Compose.
+- FastAPI como servicio de inferencia.
+- Streamlit como interfaz de usuario.
+- Random Forest con umbral de decisión de 0.14.
+- Pytest para validación automatizada.
+- Git y GitHub para trazabilidad y control de versiones.
+
+## 16. Resultados de implementación y validación
+
+| Indicador | Resultado |
+|---|---:|
+| Contenedores Docker saludables | 2 de 2 |
+| Endpoints de la API | 5 |
+| Variables predictoras | 15 |
+| Pruebas manuales superadas | 8 de 8 |
+| Pruebas automatizadas superadas | 45 de 45 |
+| Pruebas automatizadas fallidas | 0 |
+| Registros de validación histórica | 9,039 |
+| Paridad de clasificación | 100% |
+| Tiempo de ejecución de pytest | 3.93 segundos |
+
+### Métricas históricas del modelo desplegado
+
+| Métrica | Resultado |
+|---|---:|
+| Accuracy | 83.76% |
+| Precision | 38.00% |
+| Recall | 61.34% |
+| F1-score | 46.93% |
+| ROC-AUC | 80.33% |
+
+La paridad de clasificación representa la coincidencia con las predicciones históricas de referencia y no una exactitud predictiva del 100%.
+
+## 17. Documentación y evidencias
+
+- [Documentación de la Fase II](./Proyecto_Fase2_Despliegue/README.md)
+- [Manual de despliegue local](./Proyecto_Fase2_Despliegue/MANUAL_DESPLIEGUE_LOCAL.md)
+- [Configuración Docker Compose](./Proyecto_Fase2_Despliegue/compose.yaml)
+- [Backend FastAPI](./Proyecto_Fase2_Despliegue/backend/)
+- [Frontend Streamlit](./Proyecto_Fase2_Despliegue/frontend/)
+- [Pruebas automatizadas](./Proyecto_Fase2_Despliegue/tests/)
+- [Resultados de validación](./Proyecto_Fase2_Despliegue/resultados/)
+- [Evidencias técnicas](./Proyecto_Fase2_Despliegue/evidencias/)
+
+## 18. Alcance y limitaciones
+
+La implementación corresponde a un entorno académico local y controlado.
+
+El modelo no está aprobado para producción. Los scores de inferencia no constituyen probabilidades calibradas de contratación.
+
+Se requiere validación externa independiente, adaptación de los mecanismos de monitorización y un eventual piloto controlado.
+
+El despliegue en la nube permanece como una estrategia por documentar y no como una implementación realizada.
+
+---
+
 # Conclusiones generales del proyecto
 
-Las actividades 5, 6 y 8 permiten abordar diferentes etapas del ciclo de vida de un proyecto de inteligencia artificial aplicado al sector bancario.
+Las actividades 5, 6 y 8, junto con el Proyecto Final - Fase II, permiten abordar diferentes etapas del ciclo de vida de un proyecto de inteligencia artificial aplicado al sector bancario.
 
 La Actividad 5 establece los fundamentos del desarrollo y entrenamiento de modelos predictivos.
 
 La Actividad 6 demuestra la importancia de evaluar los modelos mediante diferentes métricas, optimizar los umbrales de decisión, analizar la incertidumbre estadística y relacionar los resultados técnicos con los objetivos del negocio.
 
 La Actividad 8 incorpora mecanismos de monitorización, observabilidad y respuesta ante incidentes, necesarios para supervisar el comportamiento de un modelo durante su operación.
+
+La Fase II demuestra la viabilidad técnica del despliegue local, la integración entre frontend y backend y la reproducción de las predicciones históricas mediante pruebas automatizadas.
 
 En conjunto, estas actividades permiten comprender que el desarrollo de una solución de inteligencia artificial no termina con el entrenamiento del modelo, sino que requiere un proceso continuo de evaluación, validación, trazabilidad, supervisión y mejora.
 
@@ -338,5 +421,5 @@ La evolución del proyecto y sus principales decisiones técnicas se documentan 
 
 ---
 
-**Tecmilenio — 2026**  
+**Tecmilenio — 2026**
 **Gestión de Proyectos de Inteligencia Artificial**

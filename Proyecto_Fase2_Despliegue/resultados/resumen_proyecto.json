@@ -1,0 +1,72 @@
+{
+  "project": "Proyecto Fase II",
+  "model": "Random Forest",
+  "threshold": 0.14,
+  "source": "UCI Bank Marketing",
+  "environment": "Google Colab",
+  "production_approved": false,
+  "generated_at": "2026-11-30T22:52:45.140647+00:00",
+  "metrics": {
+    "accuracy": 0.8375926540546521,
+    "precision": 0.3799765807962529,
+    "recall": 0.6134215500945179,
+    "f1": 0.4692697035430224,
+    "roc_auc": 0.8033047059545247
+  },
+  "results": {
+    "paridad_exportacion.json": {
+      "records": 9039,
+      "classification_agreement": 1.0,
+      "max_probability_difference": 0.0,
+      "status": "PASS"
+    },
+    "paridad_api.json": {
+      "records": 9039,
+      "classification_agreement": 1.0,
+      "max_score_difference": 0.0,
+      "total_seconds": 1.9256142990000171,
+      "batches": 19,
+      "mean_batch_latency_ms": 53.801631578947365,
+      "status": "PASS"
+    },
+    "resumen_integracion.json": {
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "backend": "http://127.0.0.1:8000",
+      "frontend": "http://127.0.0.1:8501",
+      "model": "Random Forest",
+      "threshold": 0.14
+    },
+    "validacion_configuracion_docker.json": {
+      "required_files": 16,
+      "files_verified": 16,
+      "services": [
+        "backend",
+        "frontend"
+      ],
+      "model_integrity": "PASS",
+      "configuration": "PASS",
+      "docker_build": "PENDING",
+      "docker_runtime": "PENDING"
+    },
+    "resumen_pytest.json": {
+      "environment": "Google Colab",
+      "transport": "HTTP real",
+      "tests": 45,
+      "passed": 45,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "pending": [
+    "Docker image build",
+    "Docker container execution",
+    "Browser visual validation",
+    "Frontend CSV upload and download",
+    "Docker predictive parity",
+    "Cloud deployment manual",
+    "Final documentation"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "tests": 11,
+  "passed": 11,
+  "failed": 0,
+  "backend": "http://127.0.0.1:8000",
+  "frontend": "http://127.0.0.1:8501",
+  "model": "Random Forest",
+  "threshold": 0.14
+}

@@ -1,0 +1,12 @@
+origen/
+datos_prueba/
+resultados/
+evidencias/
+documentos/
+tests/
+.git/
+**/__pycache__/
+**/*.pyc
+**/*.ipynb
+**/*.zip
+**/.env
