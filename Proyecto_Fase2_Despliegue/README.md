@@ -1,4 +1,4 @@
-﻿# Proyecto final | Fase II - Despliegue
+# Proyecto final | Fase II - Despliegue
 
 ## Inteligencia Comercial Bancaria
 
@@ -42,6 +42,8 @@ La variable duration permanece excluida para evitar fuga temporal de informació
 - evidencias/: evidencias técnicas.
 - resultados/: resultados de las validaciones.
 - compose.yaml: configuración de los servicios.
+- MANUAL_DESPLIEGUE_LOCAL.md: procedimiento local validado.
+- MANUAL_DESPLIEGUE_NUBE.md: propuesta de despliegue en la nube.
 
 ## 5. Despliegue local
 
@@ -55,6 +57,8 @@ docker compose build
 docker compose up -d
 docker compose ps
 ```
+
+La construcción de las dos imágenes y el funcionamiento de ambos contenedores se verificaron satisfactoriamente el 1 de diciembre de 2026.
 
 Servicios disponibles:
 
@@ -96,9 +100,12 @@ Resultados observados durante la ejecución local:
 | Contenedores saludables | 2 de 2 |
 | Pruebas manuales de predicción | 8 de 8 |
 | Pruebas automatizadas | 45 de 45 |
+| Pruebas automatizadas de API | 42 aprobadas |
+| Pruebas automatizadas del modelo | 3 aprobadas |
 | Pruebas automatizadas fallidas | 0 |
 | Registros de validación histórica | 9039 |
 | Paridad de clasificación | 100% |
+| Tolerancia absoluta de puntuaciones | 1e-12 |
 | Tiempo de ejecución de pytest | 3.93 segundos |
 
 Se verificó la consistencia entre las predicciones individuales y por lotes, la validación de entradas incorrectas, los casos límite y la reproducción de las predicciones históricas.
@@ -107,7 +114,7 @@ La paridad de clasificación no equivale a una exactitud predictiva del 100%.
 
 ## 9. Alcance y limitaciones
 
-El despliegue corresponde a un entorno académico local y controlado.
+El despliegue corresponde a un entorno académico local y controlado, con datos públicos de UCI Bank Marketing.
 
 El modelo no está aprobado para producción.
 
@@ -115,24 +122,29 @@ Los scores de inferencia no deben interpretarse como probabilidades calibradas d
 
 Se requiere validación externa independiente, evaluación adicional de riesgos, adaptación de la monitorización y un eventual piloto controlado.
 
-El despliegue en la nube se plantea como una estrategia posterior y no como una implementación productiva realizada.
+El manual de nube propone Microsoft Azure mediante una máquina virtual Linux (IaaS), reutilizando Docker Compose y restringiendo el acceso mediante túneles SSH. Esta arquitectura es una propuesta técnica; no se han contratado recursos ni ejecutado el despliegue en la nube.
 
 ## 10. Documentación
 
 - [Manual de despliegue local](MANUAL_DESPLIEGUE_LOCAL.md)
+- [Manual de despliegue en la nube](MANUAL_DESPLIEGUE_NUBE.md)
+- [Fuente y licencia de los datos](datos_prueba/FUENTE_Y_LICENCIA.md)
 - [Configuración Docker Compose](compose.yaml)
 - [Código del backend](backend/)
 - [Código del frontend](frontend/)
 - [Pruebas automatizadas](tests/)
 - [Resultados de validación](resultados/)
 - [Evidencias técnicas](evidencias/)
+- [Evidencias de validación local](evidencias/validacion_local/)
 - [Documentación general del proyecto](../README.md)
 
 ## 11. Conclusión
 
 La implementación demuestra la viabilidad técnica del despliegue local del modelo candidato mediante contenedores Docker, una API de inferencia y una interfaz de usuario integrada.
 
-Los resultados permiten avanzar hacia etapas adicionales de validación y planificación de un eventual despliegue en la nube, sin constituir una autorización para producción bancaria.
+El código y las evidencias técnicas se publicaron en GitHub en el commit `fdc577a`. La documentación incluye el procedimiento local validado y una propuesta de despliegue en la nube.
+
+Los resultados permiten avanzar hacia etapas adicionales de validación y planificación, sin constituir una autorización para producción bancaria.
 
 ---
 

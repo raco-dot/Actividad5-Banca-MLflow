@@ -17,7 +17,7 @@ El proyecto integra cuatro dimensiones complementarias: desarrollo y entrenamien
 | Actividad 5 | Desarrollo, entrenamiento y optimización de modelos predictivos | Completada |
 | Actividad 6 | Evaluación, validación estadística, optimización de umbrales e impacto comercial | Experimentación completada; reporte técnico pendiente de incorporación |
 | Actividad 8 | Monitorización, observabilidad y respuesta ante incidentes | Desarrollo y validación técnica completados; publicación parcial |
-| Proyecto final - Fase II | Despliegue local, Docker, FastAPI, Streamlit y validación técnica | Implementación local completada; documentación y publicación en proceso |
+| Proyecto final - Fase II | Despliegue local, Docker, FastAPI, Streamlit y validación técnica | Implementación local validada y publicada; documentación final en proceso |
 
 ### Acceso a las actividades
 
@@ -112,6 +112,7 @@ Actividad5-Banca-MLflow/
 │   ├── .gitignore
 │   ├── compose.yaml
 │   ├── MANUAL_DESPLIEGUE_LOCAL.md
+│   ├── MANUAL_DESPLIEGUE_NUBE.md
 │   └── README.md
 ├── README.md
 └── CHANGELOG.md
@@ -377,6 +378,7 @@ La paridad de clasificación representa la coincidencia con las predicciones his
 
 - [Documentación de la Fase II](./Proyecto_Fase2_Despliegue/README.md)
 - [Manual de despliegue local](./Proyecto_Fase2_Despliegue/MANUAL_DESPLIEGUE_LOCAL.md)
+- [Manual de despliegue en la nube](./Proyecto_Fase2_Despliegue/MANUAL_DESPLIEGUE_NUBE.md)
 - [Configuración Docker Compose](./Proyecto_Fase2_Despliegue/compose.yaml)
 - [Backend FastAPI](./Proyecto_Fase2_Despliegue/backend/)
 - [Frontend Streamlit](./Proyecto_Fase2_Despliegue/frontend/)
@@ -392,7 +394,7 @@ El modelo no está aprobado para producción. Los scores de inferencia no consti
 
 Se requiere validación externa independiente, adaptación de los mecanismos de monitorización y un eventual piloto controlado.
 
-El despliegue en la nube permanece como una estrategia por documentar y no como una implementación realizada.
+El despliegue en la nube cuenta con un manual técnico para Microsoft Azure. Constituye una propuesta documentada, no una implementación ejecutada.
 
 ---
 

@@ -86,8 +86,49 @@ de UCI Bank Marketing con fines academicos.
 
 El modelo no se encuentra aprobado para produccion.
 
-La construccion y ejecucion efectiva de las imagenes
-Docker se encuentra pendiente de validacion local.
+La construccion y ejecucion de las imagenes Docker fue validada satisfactoriamente en Docker Desktop el 1 de diciembre de 2026.
 
 Las pruebas realizadas en Google Colab no sustituyen
 las pruebas de ejecucion dentro de los contenedores.
+
+## 11. Pruebas automatizadas mediante Docker
+
+Alternativa validada en Windows sin Python instalado localmente. Desde la carpeta raiz del proyecto, con los servicios Docker Compose en funcionamiento, ejecutar en PowerShell:
+
+```powershell
+docker run --rm --network banca-fase2_banca-network -e API_URL=http://backend:8000 -v "${PWD}:/proyecto:ro" -w /proyecto --user root banca-backend:1.0.0 sh -c "pip install --no-cache-dir -r tests/requirements.txt && python -m pytest tests/ -v -s -p no:cacheprovider"
+```
+
+El contenedor temporal monta los archivos del proyecto en modo de solo lectura. La instalacion de dependencias no modifica la imagen original. El nombre de la red corresponde a la configuracion validada.
+
+## 12. Resultados de la validacion local
+
+Fecha: 1 de diciembre de 2026.
+
+| Indicador | Resultado |
+|---|---|
+| Construccion de imagenes | 2 de 2 correctas |
+| Contenedores saludables | 2 de 2 |
+| Integracion FastAPI y Streamlit | Satisfactoria |
+| Pruebas manuales de prediccion | 8 de 8 satisfactorias |
+| Pruebas automatizadas de API | 42 aprobadas |
+| Pruebas automatizadas del modelo | 3 aprobadas |
+| Total de pruebas automatizadas | 45 aprobadas, 0 fallos |
+| Tiempo de ejecucion de Pytest | 3.93 segundos |
+| Registros de validacion historica | 9039 |
+| Concordancia de clasificaciones | 100% |
+| Paridad de puntuaciones | Tolerancia absoluta 1e-12 |
+
+La concordancia del 100% corresponde a la reproduccion de predicciones de referencia, no a una exactitud predictiva del 100%. Los resultados respaldan la viabilidad tecnica del despliegue local academico, no una autorizacion para produccion bancaria.
+
+## 13. Documentacion complementaria
+
+- [Manual de despliegue en la nube](MANUAL_DESPLIEGUE_NUBE.md)
+- [Descripcion general](README.md)
+- [Evidencias de validacion local](evidencias/validacion_local/)
+- [Resultados tecnicos](resultados/)
+- [Pruebas automatizadas](tests/)
+
+Repositorio: https://github.com/raco-dot/Actividad5-Banca-MLflow/tree/main/Proyecto_Fase2_Despliegue
+
+El despliegue en la nube es una propuesta tecnica, no una implementacion ejecutada.
