@@ -151,3 +151,5 @@ Los resultados permiten avanzar hacia etapas adicionales de validación y planif
 Tecmilenio - 2026
 
 Gestión de Proyectos de Inteligencia Artificial
+
+[Informe final de validacion y pruebas](INFORME_VALIDACION_PRUEBAS.md)

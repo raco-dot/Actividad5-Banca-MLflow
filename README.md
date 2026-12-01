@@ -425,3 +425,5 @@ La evolución del proyecto y sus principales decisiones técnicas se documentan 
 
 **Tecmilenio — 2026**
 **Gestión de Proyectos de Inteligencia Artificial**
+
+[Informe final de validacion y pruebas de la Fase II](Proyecto_Fase2_Despliegue/INFORME_VALIDACION_PRUEBAS.md)

@@ -1,4 +1,4 @@
-# CHANGELOG | Proyecto de Machine Learning y MLOps Bancario
+﻿# CHANGELOG | Proyecto de Machine Learning y MLOps Bancario
 
 ## Actividades 5, 6, 8 y Proyecto Final
 
@@ -1031,7 +1031,7 @@ Los modelos, simulaciones comerciales y mecanismos de monitorización desarrolla
 - Revision final de privacidad y evidencias completada.
 - Publicacion de la Fase II en GitHub completada (commit fdc577a).
 - Elaboracion del manual de despliegue en la nube completada.
-- Elaboracion del informe final de validacion y pruebas.
+- Elaboracion del informe final de validacion y pruebas completada.
 - Integracion del paquete academico de entrega.
 - Validacion externa independiente.
 - Adaptacion de los mecanismos de monitorizacion al modelo Random Forest.
@@ -1044,3 +1044,4 @@ Los scores de inferencia no constituyen probabilidades calibradas de contratacio
 El modelo no se considera aprobado para produccion bancaria.
 
 El despliegue en la nube cuenta con un manual tecnico para Microsoft Azure. No se ha ejecutado una implementacion en la nube.
+
